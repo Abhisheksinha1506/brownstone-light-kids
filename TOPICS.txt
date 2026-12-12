@@ -1,0 +1,7 @@
+action
+html5
+puzzle
+stealth
+browser-game
+html5-canvas
+javascript
