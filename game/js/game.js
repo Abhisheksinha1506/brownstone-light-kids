@@ -1,6 +1,12 @@
 (() => {
   const cv = document.getElementById('game');
-  cv.width = Math.min(832, innerWidth - 16); cv.height = Math.min(512, innerHeight - 16);
+  function fit() {
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round(cv.clientWidth * dpr));
+    cv.height = Math.max(1, Math.round(cv.clientHeight * dpr));
+    cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  fit(); addEventListener('resize', fit);
   const ctx = cv.getContext('2d');
   let s = SG_SIM.newGame();
   const keys = {};
